@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VK ID Авторизация</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 400px;
+      width: 100%;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .header h1 {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    .header p {
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Вход в систему</h1>
+      <p>Авторизуйтесь через VK ID</p>
+    </div>
+    
+    <div>
+  <script nonce="csp_nonce" src="https://unpkg.com/@vkid/sdk@<3.0.0/dist-sdk/umd/index.js"></script>
+  <script nonce="csp_nonce" type="text/javascript">
+    const BACKEND_BASE_URL = 'https://unvilified-delmy-tattily.ngrok-free.dev';
+    // redirectUrl должен вести на текущую страницу фронта
+    const VK_REDIRECT_URL = 'https://unvilified-delmy-tattily.ngrok-free.dev/';
+
+    // --------- helpers ----------
+    function ensureOutput() {
+      let pre = document.getElementById('vk-output');
+      if (!pre) {
+        pre = document.createElement('pre');
+        pre.id = 'vk-output';
+        pre.style.marginTop = '16px';
+        pre.style.whiteSpace = 'pre-wrap';
+        pre.style.wordBreak = 'break-word';
+        pre.style.fontSize = '12px';
+        pre.style.background = '#f6f8fa';
+        pre.style.border = '1px solid #e5e7eb';
+        pre.style.borderRadius = '10px';
+        pre.style.padding = '12px';
+        document.querySelector('.container').appendChild(pre);
+      }
+      return pre;
+    }
+
+    function showJson(title, obj) {
+      const pre = ensureOutput();
+      pre.textContent = `${title}\n\n` + JSON.stringify(obj, null, 2);
+    }
+
+    function randomString(length) {
+      const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-';
+      let result = '';
+      const array = new Uint8Array(length);
+      crypto.getRandomValues(array);
+      for (let i = 0; i < length; i++) {
+        result += chars[array[i] % chars.length];
+      }
+      return result;
+    }
+
+    async function sha256base64url(input) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(input);
+      const hash = await crypto.subtle.digest('SHA-256', data);
+      const bytes = new Uint8Array(hash);
+      let str = '';
+      for (let i = 0; i < bytes.length; i++) {
+        str += String.fromCharCode(bytes[i]);
+      }
+      return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    async function createPkcePair() {
+      const codeVerifier = randomString(64); // 43–128 символов
+      const codeChallenge = await sha256base64url(codeVerifier);
+      return { codeVerifier, codeChallenge };
+    }
+
+    // Текущие значения PKCE, живут в памяти в рамках одной страницы
+    let currentCodeVerifier = null;
+    let currentState = null;
+
+    async function sendCodeToBackend(code, state, deviceId) {
+      if (!currentCodeVerifier || state !== currentState) {
+        throw { error: 'missing_code_verifier', state, expectedState: currentState };
+      }
+
+      const res = await fetch(`${BACKEND_BASE_URL}/api/Auth/vk/callback`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, deviceId, codeVerifier: currentCodeVerifier })
+      });
+
+      const text = await res.text();
+      let json;
+      try { json = JSON.parse(text); } catch { json = { raw: text }; }
+
+      if (!res.ok) {
+        throw json;
+      }
+      return json;
+    }
+
+    async function initVk() {
+      if (!('VKIDSDK' in window)) {
+        showJson('VK SDK не загружен', { hint: 'Проверьте доступ к unpkg и консоль браузера' });
+        return;
+      }
+
+      const VKID = window.VKIDSDK;
+
+      currentState = randomString(32);
+      const { codeVerifier, codeChallenge } = await createPkcePair();
+      currentCodeVerifier = codeVerifier;
+
+      VKID.Config.init({
+        app: 54469066,
+        redirectUrl: VK_REDIRECT_URL,
+        responseMode: VKID.ConfigResponseMode.Callback,
+        codeChallenge,
+        codeChallengeMethod: 'S256',
+        state: currentState,
+        source: VKID.ConfigSource.SDK,
+        scope: 'email phone'
+      });
+
+      const loginButton = document.createElement('button');
+      loginButton.textContent = 'Войти через VK ID';
+      loginButton.style.width = '100%';
+      loginButton.style.padding = '12px 16px';
+      loginButton.style.borderRadius = '8px';
+      loginButton.style.border = 'none';
+      loginButton.style.background = '#0077FF';
+      loginButton.style.color = '#fff';
+      loginButton.style.fontSize = '15px';
+      loginButton.style.cursor = 'pointer';
+      loginButton.onclick = () => {
+        VKID.Auth.login()
+          .then(async (payload) => {
+            try {
+              const { code, device_id, state: returnedState } = payload;
+              const data = await sendCodeToBackend(code, returnedState, device_id);
+              showJson('VK auth OK (ответ бэкенда)', data);
+            } catch (e) {
+              showJson('VK auth ERROR (backend)', e);
+            }
+          })
+          .catch((err) => {
+            showJson('VK auth ERROR (sdk)', err);
+          });
+      };
+
+      document.querySelector('.container').appendChild(loginButton);
+    }
+
+    initVk();
+  </script>
+</div>
+  </div>
+</body>
+</html>
+

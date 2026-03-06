@@ -1,0 +1,362 @@
+{
+  "Version": 1,
+  "Hash": "pJh8AR0Rh8GP4yYe7EuqXFCKMKD8rwP4X4OOmyaRfBQ=",
+  "Source": "VkAuth",
+  "BasePath": "_content/VkAuth",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "VkAuth/wwwroot",
+      "Source": "VkAuth",
+      "ContentRoot": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/wwwroot/",
+      "BasePath": "_content/VkAuth",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/obj/Debug/net9.0/compressed/muuri6iy7e-yt5wdng31d.gz",
+      "SourceId": "VkAuth",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/obj/Debug/net9.0/compressed/",
+      "BasePath": "_content/VkAuth",
+      "RelativePath": "index#[.{fingerprint=yt5wdng31d}]?.html.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/wwwroot/index.html",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "s0r1nknfsq",
+      "Integrity": "9Ek4VQi3PV/amEiWHnMdwdSyBfws0GOKRrkK8401a0g=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/wwwroot/index.html"
+    },
+    {
+      "Identity": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/wwwroot/index.html",
+      "SourceId": "VkAuth",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/wwwroot/",
+      "BasePath": "_content/VkAuth",
+      "RelativePath": "index#[.{fingerprint}]?.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "yt5wdng31d",
+      "Integrity": "ho4ZkeO+HCoBrAwlCa8srtHFApV6SCg35QNiKa7C/es=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/index.html"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "index.html",
+      "AssetFile": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/obj/Debug/net9.0/compressed/muuri6iy7e-yt5wdng31d.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000386548125"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2586"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9Ek4VQi3PV/amEiWHnMdwdSyBfws0GOKRrkK8401a0g=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 06 Mar 2026 18:00:32 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"ho4ZkeO+HCoBrAwlCa8srtHFApV6SCg35QNiKa7C/es=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ho4ZkeO+HCoBrAwlCa8srtHFApV6SCg35QNiKa7C/es="
+        }
+      ]
+    },
+    {
+      "Route": "index.html",
+      "AssetFile": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/wwwroot/index.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "6184"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ho4ZkeO+HCoBrAwlCa8srtHFApV6SCg35QNiKa7C/es=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 06 Mar 2026 18:00:32 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ho4ZkeO+HCoBrAwlCa8srtHFApV6SCg35QNiKa7C/es="
+        }
+      ]
+    },
+    {
+      "Route": "index.html.gz",
+      "AssetFile": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/obj/Debug/net9.0/compressed/muuri6iy7e-yt5wdng31d.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2586"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9Ek4VQi3PV/amEiWHnMdwdSyBfws0GOKRrkK8401a0g=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 06 Mar 2026 18:00:32 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-9Ek4VQi3PV/amEiWHnMdwdSyBfws0GOKRrkK8401a0g="
+        }
+      ]
+    },
+    {
+      "Route": "index.yt5wdng31d.html",
+      "AssetFile": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/obj/Debug/net9.0/compressed/muuri6iy7e-yt5wdng31d.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000386548125"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2586"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9Ek4VQi3PV/amEiWHnMdwdSyBfws0GOKRrkK8401a0g=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 06 Mar 2026 18:00:32 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"ho4ZkeO+HCoBrAwlCa8srtHFApV6SCg35QNiKa7C/es=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "yt5wdng31d"
+        },
+        {
+          "Name": "label",
+          "Value": "index.html"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ho4ZkeO+HCoBrAwlCa8srtHFApV6SCg35QNiKa7C/es="
+        }
+      ]
+    },
+    {
+      "Route": "index.yt5wdng31d.html",
+      "AssetFile": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/wwwroot/index.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "6184"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ho4ZkeO+HCoBrAwlCa8srtHFApV6SCg35QNiKa7C/es=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 06 Mar 2026 18:00:32 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "yt5wdng31d"
+        },
+        {
+          "Name": "label",
+          "Value": "index.html"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ho4ZkeO+HCoBrAwlCa8srtHFApV6SCg35QNiKa7C/es="
+        }
+      ]
+    },
+    {
+      "Route": "index.yt5wdng31d.html.gz",
+      "AssetFile": "/Users/tagirahmetsin/Work/VkAuth/VkAuth/obj/Debug/net9.0/compressed/muuri6iy7e-yt5wdng31d.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2586"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"9Ek4VQi3PV/amEiWHnMdwdSyBfws0GOKRrkK8401a0g=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 06 Mar 2026 18:00:32 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "yt5wdng31d"
+        },
+        {
+          "Name": "label",
+          "Value": "index.html.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-9Ek4VQi3PV/amEiWHnMdwdSyBfws0GOKRrkK8401a0g="
+        }
+      ]
+    }
+  ]
+}
